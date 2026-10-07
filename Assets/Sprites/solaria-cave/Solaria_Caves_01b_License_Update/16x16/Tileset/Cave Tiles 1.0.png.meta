@@ -119,6 +119,32 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: VisionOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -4838,7 +4864,20 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -4, y: -8}
+        - {x: -7, y: -4}
+        - {x: -7, y: 0}
+        - {x: -6, y: 2}
+        - {x: -7, y: 3.5966492}
+        - {x: -7, y: 7}
+        - {x: -3, y: 7}
+        - {x: -1, y: 4}
+        - {x: 2, y: 4}
+        - {x: 3, y: 5}
+        - {x: 7, y: 5}
+        - {x: 7, y: -4}
+        - {x: 4, y: -8}
       tessellationDetail: 0
       bones: []
       spriteID: 4b55c41f3bcc7491295eccf966837891
@@ -4880,7 +4919,21 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -1, y: 5}
+        - {x: 1, y: 7}
+        - {x: 3, y: 5}
+        - {x: 6, y: 2}
+        - {x: 6, y: 0}
+        - {x: 7, y: -2}
+        - {x: 7, y: -5}
+        - {x: 3, y: -8}
+        - {x: -2, y: -8}
+        - {x: -6, y: -6}
+        - {x: -7, y: -3}
+        - {x: -6, y: 0}
+        - {x: -6, y: 3}
+        - {x: -3, y: 5}
       tessellationDetail: 0
       bones: []
       spriteID: 03d167a461dfb460991208a37faeb9e5
@@ -5321,7 +5374,19 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: 4, y: -8}
+        - {x: -4, y: -8}
+        - {x: -7, y: -4}
+        - {x: -7, y: 3}
+        - {x: -4, y: 6}
+        - {x: -1, y: 4}
+        - {x: 0, y: 6}
+        - {x: 3, y: 6}
+        - {x: 5, y: 4}
+        - {x: 5, y: 2}
+        - {x: 7, y: 1}
+        - {x: 7, y: -5}
       tessellationDetail: 0
       bones: []
       spriteID: 5a6cc9f5224664812838531de8b6cd1f
@@ -5678,7 +5743,22 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -4, y: -7}
+        - {x: -7, y: -4}
+        - {x: -7, y: 0}
+        - {x: -6, y: 2}
+        - {x: -6, y: 6}
+        - {x: -4, y: 7}
+        - {x: -2, y: 6}
+        - {x: -2, y: 5}
+        - {x: 1, y: 5}
+        - {x: 3, y: 7}
+        - {x: 5, y: 6}
+        - {x: 4.7318115, y: 3.3180847}
+        - {x: 7, y: 1}
+        - {x: 7, y: -5}
+        - {x: 3, y: -7}
       tessellationDetail: 0
       bones: []
       spriteID: 85de376e437c44cb8a4c27c411552055
@@ -5699,7 +5779,19 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: 1, y: 4}
+        - {x: 3, y: 6}
+        - {x: 6, y: 6}
+        - {x: 7, y: 5}
+        - {x: 7, y: 1}
+        - {x: 7, y: -5}
+        - {x: 4, y: -8}
+        - {x: -4, y: -8}
+        - {x: -7, y: -5}
+        - {x: -7, y: 2}
+        - {x: -3, y: 7}
+        - {x: 0, y: 7}
       tessellationDetail: 0
       bones: []
       spriteID: a13ca600be042433a82a630f8c7e74ea

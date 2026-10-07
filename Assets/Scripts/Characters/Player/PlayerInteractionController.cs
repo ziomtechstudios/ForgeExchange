@@ -113,6 +113,8 @@ namespace Com.ZiomtechStudios.ForgeExchange
                     if(!dynamicSpriteLayering.IsObjInWater() && !playerCont.IsFishing && !playerCont.IsUsingStorage)
                         playerCont.HoldingItem = playerCont.HoldingItem?(playerCont.MainHandTuple.Item2.PrefabItemStruct.itemTag.Contains("FishingRod")?GoFishing():true):false;
                     break;
+                case "cluster":
+                    break;
             }
         }
         #endregion
