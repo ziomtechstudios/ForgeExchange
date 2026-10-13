@@ -57,7 +57,7 @@ namespace Com.ZiomtechStudios.ForgeExchange{
                 //Players feet is on a floor tile so we up against the wall from the inside
                 if (isInside)
                 {
-                    ChangeSpriteSortOrder(0);
+                    ChangeSpriteSortOrder(3);
                     //We want gameobjects that are not the player to be layered in a similar fashion
                     //What we don't want is AI objects walking behind the walls and triggering the transparency effect.
                     MakeTileMapTransparent(underwallTileMap);
@@ -69,17 +69,13 @@ namespace Com.ZiomtechStudios.ForgeExchange{
                 else if (isBehindWall)
                 {
                     ChangeSpriteSortOrder(0);
-                    underwallTileMap.color = gameObject.CompareTag("Player")
-                        ? Color.Lerp(Color.white, new Color(1.0f, 1.0f, 1.0f, transparancyVal), 1.00f)
-                        : Color.white;
-                    entryExitTileMap.color = gameObject.CompareTag("Player")
-                        ? Color.Lerp(Color.white, new Color(1.0f, 1.0f, 1.0f, transparancyVal), 1.00f)
-                        : Color.white;
+                    MakeTileMapTransparent(underwallTileMap);
+                    MakeTileMapTransparent(entryExitTileMap);
                 }
                 //we are standing behind something hanging on the walls
                 else if (ornamentsTileMap.GetTile(m_GridLayout.WorldToCell(m_OrnamentSortPoint.position)) != null)
                     ChangeSpriteSortOrder(1);
-                    
+                
                 else
                     ChangeSpriteSortOrder(2);
             }
@@ -97,7 +93,7 @@ namespace Com.ZiomtechStudios.ForgeExchange{
                     DynamicWallLayering(col);
                     break;
                 case "workstation":
-                    DynamicInteractableLayering(col, 2, 1);
+                    DynamicInteractableLayering(col, 3, 2);
                     break;
                 case "chest":
                     DynamicInteractableLayering(col, 3, 2);
@@ -163,7 +159,6 @@ namespace Com.ZiomtechStudios.ForgeExchange{
 
         void Update()
         {
-            //Debug.Log($"Is under roof: {IsUnderRoof()}.");
             if (IsUnderRoof())
             {
                 //MakeTileMapTransparent(roofingTileMap);
@@ -171,6 +166,7 @@ namespace Com.ZiomtechStudios.ForgeExchange{
             }
             else
             {
+                MakeTileMapTransparent(roofingTileMap);
                 roofingTileMap.gameObject.SetActive(true);
             }
         }
