@@ -18,6 +18,7 @@ namespace Com.ZiomtechStudios.ForgeExchange{
         [SerializeField] private Transform m_SpriteSortPoint;
         [SerializeField] private Transform m_OrnamentSortPoint;
         [SerializeField] private SpriteRenderer m_ShadowSpriteRend;
+        [SerializeField] private int playerLayerInside, playerLayerBehindWall, playerLayerHiding, defaultPlayerLayer; 
         [Tooltip("When passing a value for transparancy work within the range of 0.0f to 255.0f. Take your target value and divide it by 255.0f so that it will result in a nuumber between 0.0f and 1.0f.")][Range(0.0f, 1.0f)] [SerializeField] private float transparancyVal;
         #endregion
         #region "Getters/Setters"
@@ -41,11 +42,11 @@ namespace Com.ZiomtechStudios.ForgeExchange{
         }
         private void DynamicWallLayering(Collider2D col)
         {
+            Debug.Log("We ae colliding with the wall.");
             //Are we colliding with a building wall?  
             if (col.CompareTag("underwall"))
             {
-                isInside = (buildingTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) &&
-                            ornamentsTileMap.GetTile(m_GridLayout.WorldToCell(m_OrnamentSortPoint.position)) == null) ||
+                isInside = buildingTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) != null||
                            roofingTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position));
                 isBehindWall = !isInside &&
                                (((environmentTileMap.GetTile(m_GridLayout.WorldToCell(transform.position)) != null) ||
@@ -57,27 +58,23 @@ namespace Com.ZiomtechStudios.ForgeExchange{
                 //Players feet is on a floor tile so we up against the wall from the inside
                 if (isInside)
                 {
-                    ChangeSpriteSortOrder(3);
-                    //We want gameobjects that are not the player to be layered in a similar fashion
-                    //What we don't want is AI objects walking behind the walls and triggering the transparency effect.
-                    MakeTileMapTransparent(underwallTileMap);
-                    MakeTileMapTransparent(entryExitTileMap);
+                    ChangeSpriteSortOrder(playerLayerInside);
+                    MakeTileMapTransparent(ornamentsTileMap);
                     MakeTileMapTransparent(roofingTileMap);
                 }
-                //The pl
                 //Player is outside and behind a wall
                 else if (isBehindWall)
                 {
-                    ChangeSpriteSortOrder(0);
+                    ChangeSpriteSortOrder(playerLayerBehindWall);
                     MakeTileMapTransparent(underwallTileMap);
                     MakeTileMapTransparent(entryExitTileMap);
                 }
                 //we are standing behind something hanging on the walls
                 else if (ornamentsTileMap.GetTile(m_GridLayout.WorldToCell(m_OrnamentSortPoint.position)) != null)
-                    ChangeSpriteSortOrder(1);
+                    ChangeSpriteSortOrder(playerLayerHiding);
                 
                 else
-                    ChangeSpriteSortOrder(2);
+                    ChangeSpriteSortOrder(defaultPlayerLayer);
             }
         }
         private void DynamicInteractableLayering(Collider2D col, int layer1, int layer2)
@@ -102,29 +99,16 @@ namespace Com.ZiomtechStudios.ForgeExchange{
             }
             
         }
-        private void ResetWallTransparency()
+        private void ResetWallTransparency(Tilemap targetTileMap)
         {
-            if (underwallTileMap.color.a != 1.00f || entryExitTileMap.color.a != 1.00f)
-            {
-                underwallTileMap.color = Color.Lerp(new Color(1.0f, 1.0f, 1.0f, (transparancyVal / 255.0f)),
+            if (targetTileMap.color.a != 1.00f)
+                targetTileMap.color = Color.Lerp(new Color(1.0f, 1.0f, 1.0f, (transparancyVal / 255.0f)),
                     Color.white, 1.00f);
-                entryExitTileMap.color = Color.Lerp(new Color(1.0f, 1.0f, 1.0f, (transparancyVal / 255.0f)),
-                    Color.white, 1.00f);
-            }
         }
         #endregion
         #region "Public Members/Methods"
         public bool IsObjInWater(){
             return waterTileMap.GetTile(m_GridLayout.WorldToCell(transform.position));
-        }
-        public bool IsObjOutside()
-        {
-            return environmentTileMap.GetTile(m_GridLayout.WorldToCell(transform.position));
-        }
-
-        public bool IsUnderRoof()
-        {
-            return roofingTileMap.GetTile(m_GridLayout.WorldToCell(m_OrnamentSortPoint.position));
         }
         #endregion
         // Start is called before the first frame update
@@ -155,20 +139,10 @@ namespace Com.ZiomtechStudios.ForgeExchange{
         void OnTriggerExit2D(Collider2D col)
         {
             SortTargetSprite(col);
+            ResetWallTransparency(entryExitTileMap);
+            ResetWallTransparency(underwallTileMap);
+            ResetWallTransparency(roofingTileMap);
         }
-
-        void Update()
-        {
-            if (IsUnderRoof())
-            {
-                //MakeTileMapTransparent(roofingTileMap);
-                roofingTileMap.gameObject.SetActive(false);
-            }
-            else
-            {
-                MakeTileMapTransparent(roofingTileMap);
-                roofingTileMap.gameObject.SetActive(true);
-            }
-        }
+        
     }
 }
