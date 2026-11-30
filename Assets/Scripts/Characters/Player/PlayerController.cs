@@ -141,7 +141,8 @@ namespace Com.ZiomtechStudios.ForgeExchange
             M_DSpriteLayering = GetComponent<DynamicSpriteLayering>();
             foreach (var actionMap in playerInput.actions.actionMaps)
                 actionMap.Disable();
-            playerInput.SwitchCurrentActionMap("ShopControls");
+            playerInput.currentActionMap.Enable();
+
         }
       
         void FixedUpdate()

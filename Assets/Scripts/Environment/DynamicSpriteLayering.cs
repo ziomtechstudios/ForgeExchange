@@ -8,7 +8,7 @@ namespace Com.ZiomtechStudios.ForgeExchange{
     {
         #region "Private serialized Fields"
         [SerializeField] private SpriteRenderer m_SpriteRend;
-        [SerializeField] private Tilemap buildingTileMap;
+        [SerializeField] private Tilemap insideFlooringTileMap;
         [SerializeField] private Tilemap environmentTileMap;
         [SerializeField] private Tilemap underwallTileMap;
         [SerializeField] private Tilemap ornamentsTileMap;
@@ -31,9 +31,7 @@ namespace Com.ZiomtechStudios.ForgeExchange{
 
         private void MakeTileMapTransparent(Tilemap targetTileMap)
         {
-            targetTileMap.color = (gameObject.CompareTag("Player"))
-                ? Color.Lerp(new Color(1.0f, 1.0f, 1.0f, (transparancyVal / 255.0f)), Color.white, 1.00f)
-                : Color.white;
+            targetTileMap.color = Color.Lerp(new Color(1.0f, 1.0f, 1.0f, (transparancyVal / 255.0f)), Color.white, 1.00f);
         }
         private void ChangeSpriteSortOrder(int layer)
         {
@@ -42,19 +40,15 @@ namespace Com.ZiomtechStudios.ForgeExchange{
         }
         private void DynamicWallLayering(Collider2D col)
         {
-            Debug.Log("We ae colliding with the wall.");
-            //Are we colliding with a building wall?  
             if (col.CompareTag("underwall"))
             {
-                isInside = buildingTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) != null||
-                           roofingTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position));
-                isBehindWall = !isInside &&
-                               (((environmentTileMap.GetTile(m_GridLayout.WorldToCell(transform.position)) != null) ||
+                isInside = insideFlooringTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) != null;
+                isBehindWall = !isInside && 
                                  (underwallTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) !=
                                   null) ||
                                  (entryExitTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) !=
-                                  null)) && (buildingTileMap.GetTile(
-                                   m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) == null));
+                                  null);
+                Debug.Log($"Is Behind Wall: {isBehindWall}, is Inside: {isInside}.");
                 //Players feet is on a floor tile so we up against the wall from the inside
                 if (isInside)
                 {
@@ -86,7 +80,7 @@ namespace Com.ZiomtechStudios.ForgeExchange{
         private void SortTargetSprite(Collider2D col){
             switch (LayerMask.LayerToName(col.gameObject.layer))
             {
-                case"bounds":
+                case"entryway":
                     DynamicWallLayering(col);
                     break;
                 case "workstation":
@@ -95,9 +89,7 @@ namespace Com.ZiomtechStudios.ForgeExchange{
                 case "chest":
                     DynamicInteractableLayering(col, 3, 2);
                     break;
-                    
             }
-            
         }
         private void ResetWallTransparency(Tilemap targetTileMap)
         {
@@ -116,7 +108,7 @@ namespace Com.ZiomtechStudios.ForgeExchange{
         {
             m_SpriteRend = GetComponent<SpriteRenderer>();
             m_GridLayout  = GameObject.Find("Grid").GetComponent<GridLayout>();
-            buildingTileMap = m_GridLayout.gameObject.transform.Find("Ground Level/tilemap_buildings").gameObject.GetComponent<Tilemap>();
+            insideFlooringTileMap = m_GridLayout.gameObject.transform.Find("Ground Level/tilemap_InsideFlooring").gameObject.GetComponent<Tilemap>();
             environmentTileMap = m_GridLayout.gameObject.transform.Find("Ground Level/tilemap_environment").gameObject.GetComponent<Tilemap>();
             underwallTileMap = m_GridLayout.gameObject.transform.Find("Ground Level/tilemap_underwall").gameObject.GetComponent<Tilemap>();
             entryExitTileMap = m_GridLayout.gameObject.transform.Find("Ground Level/tilemap_underwall/tilemap_entry_exit").gameObject.GetComponent<Tilemap>();
@@ -139,9 +131,6 @@ namespace Com.ZiomtechStudios.ForgeExchange{
         void OnTriggerExit2D(Collider2D col)
         {
             SortTargetSprite(col);
-            ResetWallTransparency(entryExitTileMap);
-            ResetWallTransparency(underwallTileMap);
-            ResetWallTransparency(roofingTileMap);
         }
         
     }
