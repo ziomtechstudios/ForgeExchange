@@ -29,9 +29,13 @@ namespace Com.ZiomtechStudios.ForgeExchange{
         private GridLayout m_GridLayout;
         private bool isInside, isBehindWall;
 
-        private void MakeTileMapTransparent(Tilemap targetTileMap)
+        private void ToggleTileMapTransparency(Tilemap targetTileMap)
         {
-            targetTileMap.color = Color.Lerp(new Color(1.0f, 1.0f, 1.0f, (transparancyVal / 255.0f)), Color.white, 1.00f);
+            if(targetTileMap.color.a != 1.00f)
+                targetTileMap.color = new Color(1.0f, 1.0f, 1.0f, transparancyVal);
+            else
+                targetTileMap.color = Color.white;
+            
         }
         private void ChangeSpriteSortOrder(int layer)
         {
@@ -53,15 +57,15 @@ namespace Com.ZiomtechStudios.ForgeExchange{
                 if (isInside)
                 {
                     ChangeSpriteSortOrder(playerLayerInside);
-                    MakeTileMapTransparent(ornamentsTileMap);
-                    MakeTileMapTransparent(roofingTileMap);
+                    ToggleTileMapTransparency(ornamentsTileMap);
+                    ToggleTileMapTransparency(roofingTileMap);
                 }
                 //Player is outside and behind a wall
                 else if (isBehindWall)
                 {
                     ChangeSpriteSortOrder(playerLayerBehindWall);
-                    MakeTileMapTransparent(underwallTileMap);
-                    MakeTileMapTransparent(entryExitTileMap);
+                    ToggleTileMapTransparency(underwallTileMap);
+                    ToggleTileMapTransparency(entryExitTileMap);
                 }
                 //we are standing behind something hanging on the walls
                 else if (ornamentsTileMap.GetTile(m_GridLayout.WorldToCell(m_OrnamentSortPoint.position)) != null)
@@ -90,12 +94,6 @@ namespace Com.ZiomtechStudios.ForgeExchange{
                     DynamicInteractableLayering(col, 3, 2);
                     break;
             }
-        }
-        private void ResetWallTransparency(Tilemap targetTileMap)
-        {
-            if (targetTileMap.color.a != 1.00f)
-                targetTileMap.color = Color.Lerp(new Color(1.0f, 1.0f, 1.0f, (transparancyVal / 255.0f)),
-                    Color.white, 1.00f);
         }
         #endregion
         #region "Public Members/Methods"

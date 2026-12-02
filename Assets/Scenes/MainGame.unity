@@ -4828,7 +4828,7 @@ GameObject:
   - component: {fileID: 620820529}
   - component: {fileID: 620820531}
   - component: {fileID: 620820530}
-  m_Layer: 11
+  m_Layer: 0
   m_Name: tilemap_ornaments
   m_TagString: underwall
   m_Icon: {fileID: 0}
@@ -5137,7 +5137,7 @@ Tilemap:
       - {fileID: -1176456220, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
       - {fileID: -1425055406, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
       - {fileID: 1167977315, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
-      m_AnimationSpeed: 2.251338
+      m_AnimationSpeed: 2.8566744
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 4, y: 5, z: 0}
@@ -5148,7 +5148,7 @@ Tilemap:
       - {fileID: -1176456220, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
       - {fileID: -1425055406, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
       - {fileID: 1167977315, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
-      m_AnimationSpeed: 2.9076784
+      m_AnimationSpeed: 2.2489753
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 12, y: 5, z: 0}
@@ -5159,7 +5159,7 @@ Tilemap:
       - {fileID: -1176456220, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
       - {fileID: -1425055406, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
       - {fileID: 1167977315, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
-      m_AnimationSpeed: 2.0358624
+      m_AnimationSpeed: 2.4280634
       m_AnimationTimeOffset: 0
       m_Flags: 0
   m_TileAssetArray:
@@ -7019,6 +7019,11 @@ PrefabInstance:
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 788122530701139205, guid: abb42852cc8994dcf832e332e36b6891, type: 3}
   m_PrefabInstance: {fileID: 849459953}
+  m_PrefabAsset: {fileID: 0}
+--- !u!20 &852991380 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 2417434154635181993, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
+  m_PrefabInstance: {fileID: 2417434154386360278}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &861902363
 PrefabInstance:
@@ -28621,7 +28626,7 @@ TilemapRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -30842,7 +30847,7 @@ GameObject:
   - component: {fileID: 1420672699}
   - component: {fileID: 1420672698}
   - component: {fileID: 1420672700}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: tilemap_entry_exit
   m_TagString: underwall
   m_Icon: {fileID: 0}
@@ -35994,7 +35999,7 @@ GameObject:
   - component: {fileID: 2090771558}
   - component: {fileID: 2090771560}
   m_Layer: 6
-  m_Name: tilemap_buildings
+  m_Name: tilemap_InsideFlooring
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -38903,6 +38908,10 @@ PrefabInstance:
       value: -0.525
       objectReference: {fileID: 0}
     - target: {fileID: 1015521348, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 852991380}
+    - target: {fileID: 1015521348, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
       propertyPath: m_UIInputModule
       value: 
       objectReference: {fileID: 0}
@@ -39328,7 +39337,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1179592247, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
       propertyPath: transparancyVal
-      value: 0.33
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1179592247, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
       propertyPath: playerLayerHiding
@@ -39445,6 +39454,14 @@ PrefabInstance:
     - target: {fileID: 2417434154386360289, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
       propertyPath: timeToCombo
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417434154635181993, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
+      propertyPath: m_RenderingPath
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417434154635181993, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 2417434154705275472, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
       propertyPath: playerCont
