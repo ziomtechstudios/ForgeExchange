@@ -31,12 +31,18 @@ namespace Com.ZiomtechStudios.ForgeExchange{
 
         private void ToggleTileMapTransparency(Tilemap targetTileMap)
         {
-            Debug.Log($"We are going to change the transparency of the {targetTileMap.name} tilemap.");
             Color transparency = new Color(1.00f, 1.00f, 1.00f, transparencyVal);
             if (IsBehindWall)
                 targetTileMap.color = Color.Lerp(targetTileMap.color, transparency, 1.00f);
-            else
-                targetTileMap.color = Color.white;
+        }
+        private void IsPlayerInside()
+        {
+            isInside = insideFlooringTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) != null 
+                       || roofingTileMap.GetTile(m_GridLayout.WorldToCell(m_OrnamentSortPoint.position)) != null;
+        }
+        private void ResetTilemapTransparency(Tilemap targetTileMap)
+        {
+            targetTileMap.color = Color.white;
         }
         private void ChangeSpriteSortOrder(int layer)
         {
@@ -47,13 +53,14 @@ namespace Com.ZiomtechStudios.ForgeExchange{
         {
             if (col.CompareTag("underwall"))
             {
-                isInside = insideFlooringTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) != null;
+                //We are either inside a building with flooring or inside a natural structure that has natural roofing.
+                isInside = insideFlooringTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) != null 
+                           || roofingTileMap.GetTile(m_GridLayout.WorldToCell(m_OrnamentSortPoint.position)) != null;
                 isBehindWall = !isInside && 
                                  (underwallTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) !=
                                   null) ||
                                   (entryExitTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) !=
                                   null);
-                Debug.Log($"Is Behind Wall: {isBehindWall}, is Inside: {isInside}.");
                 //Players feet is on a floor tile so we up against the wall from the inside
                 if (isInside)
                 {
@@ -132,8 +139,12 @@ namespace Com.ZiomtechStudios.ForgeExchange{
         }
         void OnTriggerExit2D(Collider2D col)
         {
-            SortTargetSprite(col);
+            ChangeSpriteSortOrder(defaultPlayerLayer);
+            ResetTilemapTransparency(entryExitTileMap);
+            ResetTilemapTransparency(underwallTileMap);
+            IsPlayerInside();
+            if(!IsInside)
+                ResetTilemapTransparency(roofingTileMap);
         }
-        
     }
 }
