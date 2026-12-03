@@ -19,7 +19,7 @@ namespace Com.ZiomtechStudios.ForgeExchange{
         [SerializeField] private Transform m_OrnamentSortPoint;
         [SerializeField] private SpriteRenderer m_ShadowSpriteRend;
         [SerializeField] private int playerLayerInside, playerLayerBehindWall, playerLayerHiding, defaultPlayerLayer; 
-        [Tooltip("When passing a value for transparancy work within the range of 0.0f to 255.0f. Take your target value and divide it by 255.0f so that it will result in a nuumber between 0.0f and 1.0f.")][Range(0.0f, 1.0f)] [SerializeField] private float transparancyVal;
+        [Tooltip("When passing a value for transparency work within the range of 0.0f and 1.0f.")][Range(0.0f, 1.0f)] [SerializeField] private float transparencyVal;
         #endregion
         #region "Getters/Setters"
         public bool IsInside{get{return isInside;}}
@@ -31,11 +31,12 @@ namespace Com.ZiomtechStudios.ForgeExchange{
 
         private void ToggleTileMapTransparency(Tilemap targetTileMap)
         {
-            if(targetTileMap.color.a != 1.00f)
-                targetTileMap.color = new Color(1.0f, 1.0f, 1.0f, transparancyVal);
+            Debug.Log($"We are going to change the transparency of the {targetTileMap.name} tilemap.");
+            Color transparency = new Color(1.00f, 1.00f, 1.00f, transparencyVal);
+            if (IsBehindWall)
+                targetTileMap.color = Color.Lerp(targetTileMap.color, transparency, 1.00f);
             else
                 targetTileMap.color = Color.white;
-            
         }
         private void ChangeSpriteSortOrder(int layer)
         {
@@ -50,7 +51,7 @@ namespace Com.ZiomtechStudios.ForgeExchange{
                 isBehindWall = !isInside && 
                                  (underwallTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) !=
                                   null) ||
-                                 (entryExitTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) !=
+                                  (entryExitTileMap.GetTile(m_GridLayout.WorldToCell(m_SpriteSortPoint.position)) !=
                                   null);
                 Debug.Log($"Is Behind Wall: {isBehindWall}, is Inside: {isInside}.");
                 //Players feet is on a floor tile so we up against the wall from the inside
@@ -92,6 +93,9 @@ namespace Com.ZiomtechStudios.ForgeExchange{
                     break;
                 case "chest":
                     DynamicInteractableLayering(col, 3, 2);
+                    break;
+                default:
+                    DynamicWallLayering(col);
                     break;
             }
         }

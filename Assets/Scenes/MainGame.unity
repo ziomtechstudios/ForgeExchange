@@ -5137,7 +5137,7 @@ Tilemap:
       - {fileID: -1176456220, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
       - {fileID: -1425055406, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
       - {fileID: 1167977315, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
-      m_AnimationSpeed: 2.8566744
+      m_AnimationSpeed: 2.177675
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 4, y: 5, z: 0}
@@ -5148,7 +5148,7 @@ Tilemap:
       - {fileID: -1176456220, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
       - {fileID: -1425055406, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
       - {fileID: 1167977315, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
-      m_AnimationSpeed: 2.2489753
+      m_AnimationSpeed: 2.5006146
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 12, y: 5, z: 0}
@@ -5159,7 +5159,7 @@ Tilemap:
       - {fileID: -1176456220, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
       - {fileID: -1425055406, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
       - {fileID: 1167977315, guid: af1967301a6322022b1af2255cbc0f52, type: 3}
-      m_AnimationSpeed: 2.4280634
+      m_AnimationSpeed: 2.9999335
       m_AnimationTimeOffset: 0
       m_Flags: 0
   m_TileAssetArray:
@@ -28626,7 +28626,7 @@ TilemapRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -39340,6 +39340,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1179592247, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
+      propertyPath: transparencyVal
+      value: 0.333
+      objectReference: {fileID: 0}
+    - target: {fileID: 1179592247, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
       propertyPath: playerLayerHiding
       value: 1
       objectReference: {fileID: 0}
@@ -39455,6 +39459,22 @@ PrefabInstance:
       propertyPath: timeToCombo
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2417434154386360299, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
+      propertyPath: m_Size.x
+      value: 0.6353092
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417434154386360299, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
+      propertyPath: m_Size.y
+      value: 1.009649
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417434154386360299, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.0043239594
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417434154386360299, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.0043143034
+      objectReference: {fileID: 0}
     - target: {fileID: 2417434154635181993, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
       propertyPath: m_RenderingPath
       value: 1
@@ -39499,6 +39519,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 2417434155176800260, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
     - target: {fileID: 2417434155176800262, guid: ebcd30f56c9f99f81924416e8794ec83, type: 3}
       propertyPath: m_Name
       value: player
